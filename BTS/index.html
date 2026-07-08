@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>BTS DISCOGRAPHY</h1>
+    </header>
+
+    <main class="main-container">
+        <!-- SECCIÓN 1: Selector de Álbumes (Portadas) -->
+        <section class="album-grid">
+            <div class="album-card" onclick="mostrarAlbum('swim')">
+                <img src="swim.PNG" alt="swim">
+                <h3>Keep Swimming</h3>
+            </div>
+            <div class="album-card" onclick="mostrarAlbum('arirang')">
+                <img src="arirang.PNG" alt="arirang">
+                <h3>Arirang</h3>
+            </div>
+            <div class="album-card" onclick="mostrarAlbum('ptd')">
+                <img src="ptd.PNG" alt="ptd">
+                <h3>Permission to dance on stage-live</h3>
+            </div>
+            <div class="album-card" onclick="mostrarAlbum('proof')">
+                <img src="proof.PNG" alt="proof">
+                <h3>Proof</h3>
+            </div>
+            <div class="album-card" onclick="mostrarAlbum('be')">
+                <img src="be.PNG" alt="be">
+                <h3>BE</h3>
+            </div>
+            <div class="album-card" onclick="mostrarAlbum('mts')">
+                <img src="mts.PNG" alt="mts">
+                <h3>Map of the soul:7-the journey</h3>
+            </div>
+            <div class="album-card" onclick="mostrarAlbum('mts7')">
+                <img src="mts7.PNG" alt="mts7">
+                <h3>Map of the soul:7</h3>
+            </div>
+            <div class="album-card" onclick="mostrarAlbum('persona')">
+                <img src="persona.PNG" alt="persona">
+                <h3>Map of the soul:persona</h3>
+            </div>
+            <div class="album-card" onclick="mostrarAlbum('answer')">
+                <img src="answer.PNG" alt="answer">
+                <h3>Love yourself:結answer</h3>
+            </div>
+            <div class="album-card" onclick="mostrarAlbum('tear')">
+                <img src="tear.PNG" alt="tear">
+                <h3>Love yourself:轉Tear</h3>
+            </div>
+            <div class="album-card" onclick="mostrarAlbum('facey')">
+                <img src="facey.PNG" alt="facey">
+                <h3>Face yourself</h3>
+            </div>
+            <div class="album-card" onclick="mostrarAlbum('her')">
+                <img src="her.PNG" alt="her">
+                <h3>Love yourself:承Her</h3>
+            </div>
+            <div class="album-card" onclick="mostrarAlbum('ynwa')">
+                <img src="ynwa.PNG" alt="ynwa">
+                <h3>You Never Walk Alone</h3>
+            </div>
+            <div class="album-card" onclick="mostrarAlbum('wings')">
+                <img src="wings.PNG" alt="wings">
+                <h3>Wings</h3>
+            </div>
+            <div class="album-card" onclick="mostrarAlbum('youth')">
+                <img src="youth.PNG" alt="youth">
+                <h3>Youth</h3>
+            </div>
+            <div class="album-card" onclick="mostrarAlbum('yf')">
+                <img src="yf.PNG" alt="yf">
+                <h3>The Most Beautiful Moment in Life:Young forever</h3>
+            </div>
+            <div class="album-card" onclick="mostrarAlbum('pt2')">
+                <img src="pt2.PNG" alt="pt2">
+                <h3>The Most Beautiful Moment in Life PT.2</h3>
+            </div>
+            <div class="album-card" onclick="mostrarAlbum('pt1')">
+                <img src="pt1.PNG" alt="p1">
+                <h3>The Most Bautiful Moment in Life PT.1</h3>
+            </div>
+            <div class="album-card" onclick="mostrarAlbum('wake')">
+                <img src="wake.PNG" alt="wake">
+                <h3>Wake Up(standard edition)</h3>
+            </div>
+            <div class="album-card" onclick="mostrarAlbum('dark')">
+                <img src="dark.PNG" alt="dark">
+                <h3>Dark & Wild</h3>
+            </div>
+            <div class="album-card" onclick="mostrarAlbum('sla()')">
+                <img src="sla().PNG" alt="sla()">
+                <h3>Skool Luv Affair(special addition)</h3>
+            </div>
+            <div class="album-card" onclick="mostrarAlbum('sla')">
+                <img src="sla.PNG" alt="sla">
+                <h3>Skool Luv Affair</h3>
+            </div>
+            <div class="album-card" onclick="mostrarAlbum('0!')">
+                <img src="0!.PNG" alt="0!">
+                <h3>O!RUL8,2?</h3>
+            </div>
+            <div class="album-card" onclick="mostrarAlbum('skool')">
+                <img src="skool.PNG" alt="skool">
+                <h3>2Cool4Skool</h3>
+            </div>
+            <!-- Aquí iremos agregando más álbumes en el futuro -->
+        </section>
+
+        <!-- SECCIÓN 2: Visor Dinámico de Detalles -->
+    <section id="album-details" class="album-details-container">
+    
+    <!-- Mensaje Inicial -->
+    <div id="placeholder-message" class="placeholder-message">
+        <p>Selecciona un álbum para explorar su universo, playlist y fragmentos de audio.</p>
+    </div>
+
+<!-- Contenido Oculto de Keep Swimming -->
+    <div id="info-swim" class="album-content" style="display: none;">
+        <div class="details-header">
+            <h2>Keep Swimming</h2>
+        </div>
+        <p class="details-description">En este album cada miembro crea una versión de la canción principal "swim" de su mas reciente album ARIRANG</h3>
+        <ul class="playlist-tracks">
+            <li>1. Swim </li>
+            <li>2. Swim with RM(Chill Hip Hop Remix)</li>
+            <li>3. Swim with Jin(Alternative Rock Remix) </li>
+            <li>4. Swim with SUGA(Melodic Techno Remix)</li>
+            <li>5. Swim with J-hope(Afrobeat Remix)</li>
+            <li>6. Swim with Jimin(Slow Jam R&B Remix)</li>
+            <li>7. Swim with V(Electronic Remix)</li>
+            <li>8. Swim with Jung Kook(Accoustic Lofi Remix)</li>
+            <li>9. SWIM(Instrumental) </li>
+
+        </ul>
+    
+    </div>
+<!-- Contenido Oculto de arirang -->
+    <div id="info-arirang" class="album-content" style="display: none;">
+        <div class="details-header">
+            <h2>Arirang</h2>
+        </div>
+        <p class="details-description">Un proyecto profundamente conceptual que conecta la esencia y el recorrido global de BTS con las raíces, la elegancia y la tradición de la música e identidad coreana.</p>
+        <h3>Tracklist</h3>
+        <ul class="playlist-tracks">
+            <li>1. Body to body</li>
+            <li>2. Holigan</li>
+            <li>3. Aliens</li>
+            <li>4. FYA</li>
+            <li>5. 2.0</li>
+            <li>6. No.29</li>
+            <li>7. SWIM</li>
+            <li>8. Merry Go Round</li>
+            <li>9. NORMAL</li>
+            <li>10. Like Animals</li>
+            <li>11. they don't know'bout us</li>
+            <li>12. One More Night</li>
+            <li>13. Please</li>
+            <li>14. Into the Sun</li>
+        </ul>
+        <div class="audio-player-box">
+            <p>🎵 Fragmento Clave: <span>Swim</span></p>
+            <audio controls src="swim.mp3"></audio>
+        </div>
+    </div>
+
+<!-- Contenido Oculto de Permission to Dance -->
+    <div id="info-ptd" class="album-content" style="display: none;">
+        <div class="details-header">
+            <h2>Permission to Dance on Stage - Live</h2>
+        </div>
+        <p class="details-description">La recopilación de la energía vibrante y pura de los conciertos en vivo. Un homenaje a la reunión con ARMY, lleno de ritmos pop brillantes.</p>
+        <h3>Tracklist</h3>
+        <ul class="playlist-tracks">
+            <li>1. ON-Live</li>
+            <li>2. Burning Up(FIRE)-Live </li>
+            <li>3. Dope-Live</li>
+            <li>4. DNA-Live</li>
+            <li>5. Blue & Grey-Live</li>
+            <li>6. Black Swam-Live</li>
+            <li>7. Blood Sweat & Tears-Live</li>
+            <li>8. FAKE LOVE-Live</li>
+            <li>9. Life Goes On-Live</li>
+            <li>10. Boy With Luv-Live</li>
+            <li>11. Dynamite-Live</li>
+            <li>12. Butter-Live</li>
+            <li>13. Telepathy-Live</li>
+            <li>14. Outro:Wings-Live</li>
+            <li>15. Stay-Live</li>
+            <li>16. So What-Live</li>
+            <li>17. IDOL-Live</li>
+            <li>18. Airplane pt.2-Live</li>
+            <li>19. Silver Spoon-Live</li>
+            <li>20. Dis-ease-Live</li>
+            <li>21. Sprind Day-Live</li>
+            <li>22. Permission to Dance-Live</li>
+        </ul>
+        
+        </div>
+    </div>
+
+    <!-- Contenido Oculto de Proof -->
+    <div id="info-proof" class="album-content" style="display: none;">
+        <div class="details-header">
+            <h2>Proof</h2>
+        </div>
+        <p class="details-description">El álbum de antología que celebra el noveno aniversario de BTS, recopilando los mapas de sus eras pasadas y canciones inéditas, marca el cierre de su "primer capítulo" antes de que los integrantes comenzaran sus proyectos individuales y el servicio militar.<br>El título hace alusión directa al lema de su debut y a su nombre en coreano (Bangtan Sonyeondan / Bulletproof Boy Scouts). Representa cómo BTS ha resistido las críticas, los prejuicios y las dificultades a lo largo de casi una década, acumulando "pruebas" (proof) a través de su música de que sus convicciones y su arte eran reales y valiosos.</p>
+        <h3>Tracklist</h3>
+        <ul class="playlist-tracks">
+            <li>1. Born Singer </li>
+            <li>2. No More Dream </li>
+            <li>3. N.O </li>
+            <li>4. Boy In Luv </li>
+            <li>5. Danger </li>
+            <li>6. I NEED U </li>
+            <li>7. RUN </li>
+            <li>8. Burning Up(FIRE) </li>
+            <li>9. Blood Sweat & Tears </li>
+            <li>10. Sprind Day </li>
+            <li>11. DNA </li>
+            <li>12. FAKE LOVE </li>
+            <li>13. IDOL </li>
+            <li>14. Boy With Luv(Feat.Halsey) </li>
+            <li>15. ON </li>
+            <li>16. Dynamite </li>
+            <li>17. Life Goes On </li>
+            <li>18. Butter </li>
+            <li>19. Yet To Come </li>
+            DISCO 2
+            <li>1. Run BTS </li>
+            <li>2. Intro:Persona</li>
+            <li>3. Stay</li>
+            <li>4. Moon</li>
+            <li>5. Jamais Vu</li>
+            <li>6. Trivia轉:Seesaw</li>
+            <li>7. BTS Cypher PT:3KILLER(Feat.Supreme Boi)</li>
+            <li>8. Outro:Ego</li>
+            <li>9. Her</li>
+            <li>10. Filter</li>
+            <li>11. Friends</li>
+            <li>12. Singularity</li>
+            <li>13. 00:00(Zero O'Clock)</li>
+            <li>14. Euphoria</li>
+            <li>15. Dimple</li>
+            DISCO 3
+            <li>1. For Youth</li>
+
+        </ul>
+        <div class="audio-player-box">
+            <p>🎵 Fragmento Clave: <span>Yet To Come</span></p>
+            <audio controls src="ytc.mp3"></audio>
+        </div>
+         <div class="audio-player-box">
+            <p>🎵 Fragmento Clave: <span>For Youth</span></p>
+            <audio controls src="fy.mp3"></audio>
+        </div>
+         <div class="audio-player-box">
+            <p>🎵 Fragmento Clave: <span>Run BTS</span></p>
+            <audio controls src="run.mp3"></audio>
+        </div>
+    </div>
+<!-- Contenido Oculto de BE -->
+    <div id="info-be" class="album-content" style="display: none;">
+        <div class="details-header">
+            <h2>BE</h2>
+        </div>
+        <p class="details-description">Es el quinto álbum de estudio en coreano de BTS, BE nació de forma completamente orgánica e inesperada como una respuesta directa a la pandemia global del COVID-19.<br>El título proviene del verbo en inglés "to be" (ser/estar), y representa la idea de que, sin importar lo que pase en el mundo, la vida debe continuar y nosotros debemos seguir existiendo y adaptándonos.</p>
+        <h3>Tracklist</h3>
+        <ul class="playlist-tracks">
+            <li>1. Life Goes On</li>
+            <li>2. Fly To My Room</li>
+            <li>3. Blue & Grey</li>
+            <li>4. Skit</li>
+            <li>5. Telepathy</li>
+            <li>6. Dis-ease</li>
+            <li>7. Stay</li>
+            <li>8. Dynamite</li>
+
+        </ul>
+        <div class="audio-player-box">
+            <p>🎵 Fragmento Clave: <span>Life Goes On</span></p>
+            <audio controls src="lgo.mp3"></audio>
+        </div>
+    </div>
+<!-- Contenido Oculto de Map Of The soul:7-THE JOURNEY- -->
+    <div id="info-mts" class="album-content" style="display: none;">
+        <div class="details-header">
+            <h2>Map Of The soul:7-THE JOURNEY</h2>
+        </div>
+        <p class="details-description">Es el cuarto álbum de estudio en japonés de BTS, lanzado el 15 de julio de 2020. A diferencia de sus discos principales en coreano, este trabajo fue diseñado específicamente para el mercado de Japón, recopilando los grandes éxitos de las eras Map of the Soul: Persona y Map of the Soul: 7, pero adaptados al idioma japonés y acompañados de temas originales bellísimos.</p>
+        <h3>Tracklist</h3>
+        <ul class="playlist-tracks">
+            <li>1. INTRO:Calling</li>
+            <li>2. Stay Gold</li>
+            <li>3. Boy With Luv-Japanese ver.</li>
+            <li>4. Make It Rigth-Japanese ver.</li>
+            <li>5. Dionysus-Japanese ver.</li>
+            <li>6. IDOL-Japanese ver.</li>
+            <li>7. Airplane pt.2-Japanese ver.</li>
+            <li>8. FAKE LOVE-Japanese ver.</li>
+            <li>9. Black Swam-Japanese ver.</li>
+            <li>10. ON-Japanese ver.</li>
+            <li>11. Ligths</li>
+            <li>12. Your eyes tell</li>
+            <li>13. OUTRO:The Journey</li>
+
+        </ul>
+        <div class="audio-player-box">
+            <p>🎵 Fragmento Clave: <span>Stay Gold</span></p>
+            <audio controls src="sg.mp3"></audio>
+        </div>
+    </div>
+<!-- Contenido Oculto de Map Of The Soul:7 -->
+    <div id="info-mts7" class="album-content" style="display: none;">
+        <div class="details-header">
+            <h2>Map Of The Soul:7</h2>
+        </div>
+        <p class="details-description">Es el cuarto álbum de estudio en coreano de BTS y es considerado uno de los pilares más profundos, complejos y masivos de toda su discografía.<br>Este álbum no solo celebra el séptimo aniversario del grupo desde su debut en 2013, sino que rinde homenaje a los siete integrantes que componen la banda. Es una mirada introspectiva y honesta a su viaje, sus sacrificios y su identidad.</p>
+        <h3>Tracklist</h3>
+        <ul class="playlist-tracks">
+            <li>1. Intro:Persona</li>
+            <li>2. Boy With Luv(Feat.Halsey)</li>
+            <li>3. Make It Rigth</li>
+            <li>4. Jamais Vu</li>
+            <li>5. Dionysus</li>
+            <li>6. Interlude:Shadow</li>
+            <li>7. Black Swam</li>
+            <li>8. Filter</li>
+            <li>9. My Time</li>
+            <li>10. Lourder That Bombs</li>
+            <li>11. ON</li>
+            <li>12. UGH!</li>
+            <li>13. 00:(Zero O'Clock)</li>
+            <li>14. Inner Child</li>
+            <li>15. Friends</li>
+            <li>16. Moon</li>
+            <li>17. Respect</li>
+            <li>18. We are Bulleproof:the Eternal</li>
+            <li>19. Outro:Ego</li>
+            <li>20. ON(Feat.Sia)</li>
+
+        </ul>
+        <div class="audio-player-box">
+            <p>🎵 Fragmento Clave: <span>We are Bulleprof:the Eternal</span></p>
+            <audio controls src="wab.mp3"></audio>
+        </div>
+    </div>
+<!-- Contenido Oculto de Map Of The Soul:Persona -->
+    <div id="info-persona" class="album-content" style="display: none;">
+        <div class="details-header">
+            <h2>Map Of The Soul:Persona</h2>
+        </div>
+        <p class="details-description">Este disco marcó el inicio de una de las eras más brillantes, masivas y conceptuales del grupo, sirviendo como la primera parte de la serie Map of the Soul.Al igual que su sucesor (Map of the Soul: 7), el álbum está fuertemente inspirado en las teorías del psicólogo Carl Jung. En términos de Jung, la "Persona" es la máscara o arquetipo social que un individuo adopta y presenta al mundo para adaptarse, ocultando su verdadero yo.<br>Para BTS, su "Persona" es su identidad como superestrellas globales y el reflejo de lo que el público ve en ellos. Visualmente, el álbum se vistió de un rosa brillante y estético, lleno de frescura, dinamismo y referencias a sus primeros años de carrera.</p>
+        <h3>Tracklist</h3>
+        <ul class="playlist-tracks">
+            <li>1. Intro:Persona</li>
+            <li>2. Boy With Luv(feat.Halsey)</li>
+            <li>3. Mikrokosmos</li>
+            <li>4. Make It Rigth</li>
+            <li>5. HOME</li>
+            <li>6. Jamais Vu</li>
+            <li>7. Dionysus</li>
+
+        </ul>
+        <div class="audio-player-box">
+            <p>🎵 Fragmento Clave: <span>Mikrokosmos</span></p>
+            <audio controls src="mikro.mp3"></audio>
+        </div>
+    </div>
+<!-- Contenido Oculto de Love Yourself Answer-->
+    <div id="info-answer" class="album-content" style="display: none;">
+        <div class="details-header">
+            <h2>Love Yourself:結Answer</h2>
+        </div>
+        <p class="details-description">Es la obra cumbre que cierra la famosa era Love Yourself, funcionando como la resolución (representada por el carácter hanja 結 - Gyeol, que significa "conclusión" o "desenlace") de una narrativa que comenzó con la euforia del enamoramiento y pasó por la oscuridad de perderse a uno mismo.</p>
+        <h3>Tracklist</h3>
+        <ul class="playlist-tracks">
+            <li>1. Euphoria</li>
+            <li>2. Trivia起:Just Dance</li>
+            <li>3. Serendipiti(Full Length Edition)</li>
+            <li>4. DNA</li>
+            <li>5. Dimple</li>
+            <li>6. Trivia承:Love</li>
+            <li>7. Her</li>
+            <li>8. Singularity</li>
+            <li>9. FAKE LOVE</li>
+            <li>10. The Truth Untold</li>
+            <li>11. Trivia轉:Seesaw</li>
+            <li>12. Tear</li>
+            <li>13. Epiphany</li>
+            <li>14. I'm Fine</li>
+            <li>15. IDOL</li>
+            <li>16. Answer:Love Myself</li>
+            Disco 2
+            <li>1. Magic Shop</li>
+            <li>2. Best Of Me</li>
+            <li>3. Airplane pt.2</li>
+            <li>4. Go Go</li>
+            <li>5. Anpanman</li>
+            <li>6. MIC Drop</li>
+            <li>7. DNA(Pedal 2 LA Mix)</li>
+            <li>8. FAKE LOVE(Rocking Vibe Mix)</li>
+            <li>9. MIC Drop(Steve Aoki Remix)(Full Length Edition)</li>
+            <li>10. IDOL</li>
+
+        </ul>
+        <div class="audio-player-box">
+            <p>🎵 Fragmento Clave: <span>Trivia起:Just Dance</span></p>
+            <audio controls src="jd.mp3"></audio></div>
+        <div class="audio-player-box">
+            <p>🎵 Fragmento Clave: <span>Trivia承:Love</span></p>
+            <audio controls src="love.mp3"></audio></div>
+            <div class="audio-player-box">
+            <p>🎵 Fragmento Clave: <span>Trivia轉:Seesaw</span></p>
+            <audio controls src="seesaw.mp3"></audio>
+        </div></div>
+    </div>
+   </div></div> 
+<!-- Contenido Oculto de Love Yourself Tear -->
+    <div id="info-tear" class="album-content" style="display: none;">
+        <div class="details-header">
+            <h2>Love Yourself:轉Tear</h2>
+        </div>
+        <p class="details-description">Tear es el núcleo oscuro, melancólico y doloroso de la trilogía. El carácter hanja 轉 (Jeon) significa "giro" o "cambio", marcando el momento exacto en la narrativa donde la ilusión del amor se rompe al darte cuenta de que te has perdido a ti mismo por complacer a otra persona.<br>Líricamente, el álbum explora los sentimientos que acompañan a una separación, el desamor, y el peso de las máscaras sociales. Aborda la realización de que un amor basado en mentiras —incluso si te mientes a ti mismo— está destinado a desmoronarse. Su atmósfera musical es mucho más densa, cruda y profunda que la de Her, inclinándose fuertemente hacia el R&B alternativo, el emo hip-hop y el pop oscuro.</p>
+        <h3>Tracklist</h3>
+        <ul class="playlist-tracks">
+            <li>1. Intro:Singularity</li>
+            <li>2. FAKE LOVE</li>
+            <li>3. The Truth Untold(feat.Steve Aoki)</li>
+            <li>4. 134340</li>
+            <li>5. Paradise</li>
+            <li>6. Love Maze</li>
+            <li>7. Magic Shop</li>
+            <li>8. Airplane pt.2</li>
+            <li>9. Anpanman</li>
+            <li>10. So What</li>
+            <li>11. Outro:Tear</li>
+
+        </ul>
+        <div class="audio-player-box">
+            <p>🎵 Fragmento Clave:<span>FAKE LOVE</span></p>
+            <audio controls src="fl.mp3"></audio>
+        </div>
+    </div>
+<!-- Contenido Oculto de FACE YOURSELF -->
+    <div id="info-facey" class="album-content" style="display: none;">
+        <div class="details-header">
+            <h2>FACE YOURSELF</h2>
+        </div>
+        <p class="details-description">Este proyecto funciona como un puente musical y conceptual crucial que se lanzó entre los álbumes coreanos Love Yourself: Her y Love Yourself: Tear.<br>Mientras que la trilogía principal en coreano te lleva por el viaje de amar, perder y encontrarte, Face Yourself es el imperativo de transición: "enfréntate a ti mismo".<br>Líricamente, el álbum recopila las versiones en japonés de los grandes éxitos de la era Wings y Love Yourself: Her (como DNA, MIC Drop y Blood Sweat & Tears), pero añade un valor inmenso al introducir canciones originales en japonés que profundizan en la nostalgia, la distancia y la inevitable vulnerabilidad antes de que todo se desmorone</p>
+        <h3>Tracklist</h3>
+        <ul class="playlist-tracks">
+            <li>1. INTRO:Ringwanderung</li>
+            <li>2. Best Of Me-Japanese ver.</li>
+            <li>3. 血、汗、涙(Blood Sweat & Tears)-Japanese ver.</li>
+            <li>4. DNA-Japanese ver.</li>
+            <li>5. Not Today-Japanese ver.</li>
+            <li>6. MIC Drop-Japanese ver.</li>
+            <li>7. Don't Leave Me</li>
+            <li>8. Go Go-Japanese ver.</li>
+            <li>9. Crystal Snow</li>
+            <li>10. Sprind Day-Japanese ver.</li>
+            <li>11. Let Go</li>
+            <li>12. OUTRO:Crack</li>
+        </ul>
+        <div class="audio-player-box">
+            <p>🎵 Fragmento Clave: <span>Don't Leave Me</span></p>
+            <audio controls src="dlm.mp3"></audio>
+        </div>
+    </div>
+<!-- Contenido Oculto de Love Yourself Her -->
+    <div id="info-her" class="album-content" style="display: none;">
+        <div class="details-header">
+            <h2>Love Yourself:承Her</h2>
+        </div>
+        <p class="details-description">Es la primera parte física de la era Love Yourself y representa el desarrollo, la introducción y el florecimiento (marcado por el carácter hanja 承 - Seung, que se traduce como "desarrollo" o "aceptación").Si la era completa es un viaje, Her es el destello inicial: la luz, el enamoramiento cegador y la euforia de encontrar a alguien a quien consideras tu destino.</p>
+        <h3>Tracklist</h3>
+        <ul class="playlist-tracks">
+            <li>1. Intro:Serendipity</li>
+            <li>2. DNA</li>
+            <li>3. Best Of Me</li>
+            <li>4. dimple</li>
+            <li>5. Pied Piper</li>
+            <li>6. Skit:Billboard Music Awards Speach</li>
+            <li>7. MIC Drop</li>
+            <li>8. GO Go</li>
+            <li>9. Outro:Her</li>
+
+        </ul>
+        <div class="audio-player-box">
+            <p>🎵 Fragmento Clave: <span>Best Of Me</span></p>
+            <audio controls src="bom.mp3"></audio>
+        </div>
+        <div class="audio-player-box">
+            <p>🎵 Fragmento Clave: <span>Pied Piper</span></p>
+            <audio controls src="pp.mp3"></audio>
+        </div>
+    </div>
+<!-- Contenido Oculto de You Never Walk Alone -->
+    <div id="info-ynwa" class="album-content" style="display: none;">
+        <div class="details-header">
+            <h2>You Never Walk Alone</h2>
+        </div>
+        <p class="details-description">Es la reedición (álbum repackage) del segundo álbum de estudio de BTS, Wings.<br>Este disco no solo expandió el universo musical previo, sino que se convirtió en uno de los pilares emocionales más grandes de toda la carrera del grupo, entregando un mensaje profundo de consuelo, empatía y solidaridad hacia la juventud.<br>El concepto principal es una respuesta directa a las heridas de la juventud: "Podemos sonreír si estamos juntos". Es una promesa mutua de que, sin importar qué tan frío sea el invierno de la vida o qué tan difícil sea el camino, no tenemos que caminar solos.</p>
+        <h3>Tracklist</h3>
+        <ul class="playlist-tracks">
+            <li>1. Intro:Boy Meets Evil</li>
+            <li>2. Blood Seat & Tears</li>
+            <li>3. Begin</li>
+            <li>4. Lie</li>
+            <li>5. Stigma</li>
+            <li>6. First Love</li>
+            <li>7. Reflection</li>
+            <li>8. MAMA</li>
+            <li>9. Awake</li>
+            <li>10. Lost</li>
+            <li>11. BTS Cypher 4</li>
+            <li>12. Am I Wrong</li>
+            <li>13. 21st Century Girl</li>
+            <li>14. 2!3!</li>
+            <li>15. Spind Day</li>
+            <li>16. Not Today</li>
+            <li>17. Outro:Wings</li>
+            <li>18. A Supplementary Story:You Never Walk Alone</li>
+
+        </ul>
+        <div class="audio-player-box">
+            <p>🎵 Fragmento Clave: <span>Sprind Day</span></p>
+            <audio controls src="sd.mp3"></audio>
+        </div>
+    </div>
+<!-- Contenido Oculto de Wings -->
+    <div id="info-wings" class="album-content" style="display: none;">
+        <div class="details-header">
+            <h2>Wings</h2>
+        </div>
+        <p class="details-description">El álbum aborda los conceptos del crecimiento, la pérdida de la inocencia, el pecado y las tentaciones a las que se enfrenta la juventud al dejar atrás la infancia.<br>El aspecto más fascinante de Wings es su profunda carga literaria y psicológica. El álbum está fuertemente inspirado en la novela "Demian" de Hermann Hesse. A través de la narrativa visual del disco (que se introdujo mediante 7 cortometrajes titulados Short Films), BTS explora la lucha interna entre dos mundos contrapuestos: el mundo luminoso, seguro y moral de la infancia, y el mundo oscuro, caótico y lleno de tentaciones de la madurez.</p>
+        <h3>Tracklist</h3>
+        <ul class="playlist-tracks">
+            <li>1. Intro:Boy Meets Evil</li>
+            <li>2. Blood Seat & Tears(피 땀 눈물)</li>
+            <li>3. Begin</li>
+            <li>4. Lie</li>
+            <li>5. Stigma</li>
+            <li>6. First Love</li>
+            <li>7. Reflection</li>
+            <li>8. MAMA</li>
+            <li>9. Awake</li>
+            <li>10. Lost</li>
+            <li>11. BTS Cypher 4</li>
+            <li>12. Am I Wrong</li>
+            <li>13. 21st Century Girl</li>
+            <li>14. 2!3!</li>
+            <li>15. Interlude:Wings</li>
+
+        </ul>
+        <div class="audio-player-box">
+            <p>🎵 Fragmento Clave: <span>Blood Sweat & Tears</span></p>
+            <audio controls src="bst.mp3"></audio>
+        </div>
+    </div>
+<!-- Contenido Oculto de Youth -->
+    <div id="info-youth" class="album-content" style="display: none;">
+        <div class="details-header">
+            <h2>Youth</h2>
+        </div>
+        <p class="details-description">Como su nombre lo indica, el álbum encapsula de manera directa el concepto de la juventud: su belleza, su crudeza, la melancolía de crecer y la intensidad de vivir el presente. Visualmente y conceptualmente, adopta la estética de las vías del tren, los cielos abiertos y el espíritu libre pero vulnerable que definió la era HYYH.</p>
+        <h3>Tracklist</h3>
+        <ul class="playlist-tracks">
+            <li>1. Introduction:Youth</li>
+            <li>2. Run.Japanese Ver.</li>
+            <li>3. Fire-Japanese Ver.</li>
+            <li>4. Dope-Chou Yabee!--Japanese Ver.</li>
+            <li>5. Good Day</li>
+            <li>6. Save Me-japanese Ver.</li>
+            <li>7. Funtan Syounendan-Japanese Ver.</li>
+            <li>8. Peppuse-Japanese Ver.</li>
+            <li>9. Wishing On A Star</li>
+            <li>10. Butterfly-Japanese Ver.</li>
+            <li>11. For You</li>
+            <li>12. I Need U-Japanese Ver.</li>
+            <li>13. Epilogue:Young Forever-Japanese Ver.</li>
+
+        </ul>
+        <div class="audio-player-box">
+            <p>🎵 Fragmento Clave: <span>For You</span></p>
+            <audio controls src="fory.mp3"></audio>
+        </div>
+    </div>
+<!-- Contenido Oculto de The Most Beautiful Moment in Life:Young Forever -->
+    <div id="info-yf" class="album-content" style="display: none;">
+        <div class="details-header">
+            <h2>The Most Beautiful Moment in Life:Young Forever</h2>
+        </div>
+        <p class="details-description">Conocido en coreano como Hwayangyeonhwa: Young Forever o simplemente HYYH: Young Forever es el primer álbum recopilatorio especial de BTS.<br>Este álbum funciona como el gran cierre de la trilogía más definitoria en la identidad y el lore del grupo, reuniendo la esencia de HYYH Pt. 1 y HYYH Pt. 2. Es la obra que consolida el concepto del "momento más hermoso de la vida", concluyendo que la juventud no es una etapa biológica, sino un estado mental que puede durar para siempre si mantenemos la pasión y los sueños vivos.</p>
+        <h3>Tracklist</h3>
+        <ul class="playlist-tracks">
+            DISCO 1
+            <li>1. Intro:The Most Beautiful Moment in Life</li>
+            <li>2. I Need U</li>
+            <li>3. Hold Me Tight</li>
+            <li>4. Autumn Leaves</li>
+            <li>5. Butterfly(Prologue Mix)</li>
+            <li>6. Run</li>
+            <li>7. Ma City</li>
+            <li>8. Silver Spoon</li>
+            <li>9. Dope</li>
+            <li>10. Burning Up(Fire)</li>
+            <li>11. Save Me</li>
+            <li>12. Epilogue:Young Forever</li>
+            DISCO 2
+            <li>1. Converse High</li>
+            <li>2. Moving On</li>
+            <li>3. Whalien 52</li>
+            <li>4. Butterfly</li>
+            <li>5. House of Cards(Full Length Edition)</li>
+            <li>6. Love Is Not Over(Full Length Edition)</li>
+            <li>7. I Need U(Urban Mix)</li>
+            <li>8. I Need U(Remix)</li>
+            <li>9. Run(Ballad Remix)</li>
+            <li>10. Run(Alternative Mix)</li>
+            <li>11. Butterfly(Alternative Mix)</li>
+        </ul>
+        <div class="audio-player-box">
+            <p>🎵 Fragmento Clave: <span>Young Forever</span></p>
+            <audio controls src="yforever.mp3"></audio>
+        </div>
+    </div>
+<!-- Contenido Oculto de The Most Beautiful Moment in Life PT.2 -->
+    <div id="info-pt2" class="album-content" style="display: none;">
+        <div class="details-header">
+            <h2>The Most Beautiful Moment in Life PT.2</h2>
+        </div>
+        <p class="details-description">(花樣年華 pt.2 / Hwayangyeonhwa pt.2) es el cuarto EP (mini álbum) de BTS.Si la Parte 1 sembró las dudas, la fragilidad y el dolor del inicio de la juventud, la Parte 2 adopta una postura mucho más desafiante, enérgica y resiliente: correr hacia adelante sin importar qué tan duro sea el golpe.<br>El concepto visual y lírico gira en torno a la metáfora de una mariposa (Butterfly) y la acción de correr (RUN). Las mariposas simbolizan la belleza efímera y la fragilidad de esta etapa de la vida, algo que puede desvanecerse al menor toque.</p>
+        <h3>Tracklist</h3>
+        <ul class="playlist-tracks">
+            <li>1. Intro:Never Mind</li>
+            <li>2. Run</li>
+            <li>3. Butterfly</li>
+            <li>4. Whalien 52</li>
+            <li>5. Ma City</li>
+            <li>6. Silver Spon</li>
+            <li>7. Skit:One Night in a Strange City</li>
+            <li>8. Autumn Leaves</li>
+            <li>9. Outro:House of Cards</li>
+
+        </ul>
+        <div class="audio-player-box">
+            <p>🎵 Fragmento Clave: <span>Butterfly</span></p>
+            <audio controls src="but.mp3"></audio>
+        </div>
+    </div>
+<!-- Contenido Oculto de The Most Beautiful Moment in LIfe Pt.1-->
+    <div id="info-pt1" class="album-content" style="display: none;">
+        <div class="details-header">
+            <h2>The Most Beautiful Moment in Life PT.1</h2>
+        </div>
+        <p class="details-description">花樣年華 pt.1 / Hwayangyeonhwa pt.1) es el tercer EP (mini álbum) de BTS.Este álbum es, sin lugar a dudas, el punto de inflexión más importante en la carrera del grupo. Marcó el inicio de la legendaria era HYYH y el nacimiento del BTS Universe (BU).<br>Con este disco, BTS dejó atrás la imagen puramente rebelde de su trilogía escolar para adoptar un enfoque mucho más maduro, introspectivo y vulnerable. El título hace referencia a una expresión china que define el período más hermoso y floreciente de la vida, pero el álbum aborda este concepto desde una dualidad desgarradora: la juventud es hermosa, pero también es increíblemente efímera, ansiosa y dolorosa.</p>
+        <h3>Tracklist</h3>
+        <ul class="playlist-tracks">
+            <li>1. Intro:The Most Beautiful Moment in LIfe</li>
+            <li>2. I Need U</li>
+            <li>3. Hold Me Tight</li>
+            <li>4. Skit:Expectation!</li>
+            <li>5. Dope</li>
+            <li>6. Boyz with Fun</li>
+            <li>7. Converse High</li>
+            <li>8. Moving On</li>
+            <li>9. Outro:Love Is Not Over</li>
+
+        </ul>
+        <div class="audio-player-box">
+            <p>🎵 Fragmento Clave: <span>I Need U</span></p>
+            <audio controls src="inu.mp3"></audio>
+        </div>
+    </div>
+<!-- Contenido Oculto de Wake Up(Standard Edition) -->
+    <div id="info-wake" class="album-content" style="display: none;">
+        <div class="details-header">
+            <h2>Wake Up(Standard Edition)</h2>
+        </div>
+        <p class="details-description">En 2014, BTS era un grupo "novato" (rookie) que buscaba hacerse un espacio en la competitiva industria musical japonesa. El título "Wake Up" funciona como un llamado enérgico: una invitación a la audiencia nipona a "despertar" y prestar atención al sonido crudo, el hip-hop rebelde y el mensaje social que traían estos siete jóvenes coreanos. Su sonido está fuertemente dominado por el rap de la vieja escuela, ritmos boom-bap, scratching y letras cargadas de frustración juvenil y ambición.<br>La Standard Edition (Edición Estándar) incluye únicamente el CD con las pistas musicales, a diferencia de las versiones limitadas (Tipo A y Tipo B) que venían acompañadas de material en video como clips de su primer fanmeeting en Japón o videos musicales.</p>
+        <h3>Tracklist</h3>
+        <ul class="playlist-tracks">
+            <li>1. Intro</li>
+            <li>2. The Stars</li>
+            <li>3. Jump-Japanese ver.</li>
+            <li>4. Danger-Japanese ver.</li>
+            <li>5. Boy In Luv-japanese ver.</li>
+            <li>6. Just One Day</li>
+            <li>7. line!</li>
+            <li>8. line!Pt.2-Ano Bashode-</li>
+            <li>9. No More Dream-Japanese ver.</li>
+            <li>10. Shingeki no Boudan-Japanese ver.</li>
+            <li>11. N.O-Japanese ver.</li>
+            <li>12. Wake Up</li>
+            <li>13. Outro.</li>
+
+        </ul>
+        <div class="audio-player-box">
+            <p>🎵 Fragmento Clave: <span>Wake Up</span></p>
+            <audio controls src="wu.mp3"></audio>
+        </div>
+    </div>
+<!-- Contenido Oculto de Dark & Wild--> 
+    <div id="info-dark" class="album-content" style="display: none;">
+        <div class="details-header">
+            <h2>Dark &  Wild</h2>
+        </div>
+        <p class="details-description">Su primer álbum de estudio de larga duración. Explora el lado más complejo, frustrante y doloroso de las relaciones amorosas no correspondidas. Musicalmente es un disco crudo, predominantemente hip-hop y rock alternativo, que refleja la madurez de su sonido original hacia texturas mucho más oscuras.</p>
+        <h3>Tracklist</h3>
+        <ul class="playlist-tracks">
+            <li>1.Intro:What Am I to You </li>
+            <li>2.Danger </li>
+            <li>3.War of Hormone </li>
+            <li>4.Hip Hop Phile </li>
+            <li>5.Let Me Know </li>
+            <li>6.Rain </li>
+            <li>7.BTS Cypher Pt.3:Killer </li>
+            <li>8.Interlude:What Are You Doing Now </li>
+            <li>9.Could You Turn off Your Cell Phone </li>
+            <li>10.Embarrassed </li>
+            <li>11.24/7=Heaven </li>
+            <li>12.Look Here </li>
+            <li>13.So 4 more </li>
+            <li>14.Outro:Do you Think It Makes Sense? </li>
+
+        </ul>
+        <div class="audio-player-box">
+            <p>🎵 Fragmento Clave: <span>Danger</span></p>
+            <audio controls src="dan.mp3"></audio>
+        </div>
+        <div class="audio-player-box">
+            <p>🎵 Fragmento Clave: <span>War Of Hormone</span></p>
+            <audio controls src="woh.mp3"></audio>
+        </div>
+    </div>
+<!-- Contenido Oculto de Skool Luv Affair(special addition) -->
+    <div id="info-sla()" class="album-content" style="display: none;">
+        <div class="details-header">
+            <h2>Skool Luv Affair(special addition)</h2>
+        </div>
+        <p class="details-description"></p>
+        <h3>Tracklist</h3>
+        <ul class="playlist-tracks">
+            <li>1.Miss Right </li>
+            <li>2.Like(Slow Jam Remix) </li>
+            <li>3.Intro:Skool Luv Affair </li>
+            <li>4.Boy in Luv </li>
+            <li>5.Skit:Soulmate </li>
+            <li>6.Where You From </li>
+            <li>7.Just One Day </li>
+            <li>8.Tomorrow </li>
+            <li>9.BTS Cypher:Triptych </li>
+            <li>10.Spine Breaker </li>
+            <li>11.Jump </li>
+            <li>12.Outro:Propose </li>
+        </ul>
+        
+    </div>
+<!-- Contenido Oculto de Skool Luv Affair -->
+    <div id="info-sla" class="album-content" style="display: none;">
+        <div class="details-header">
+            <h2>Skool Luv Affair</h2>
+        </div>
+        <p class="details-description">El cierre de la trilogía escolar que expande la narrativa hacia los sentimientos del primer amor adolescente. Combina la agresividad y crudeza de sus bases de hip-hop con melodías pop más accesibles, retratando el amor como una fuerza apasionada pero también llena de dudas e inseguridades.</p>
+        <h3>Tracklist</h3>
+        <ul class="playlist-tracks">
+            <li>1.Intro:Skool Luv Affair </li>
+            <li>2.Boy In Luv </li>
+            <li>3.Skit:Soulmate </li>
+            <li>4.Where You From </li>
+            <li>5.Just One Day </li>
+            <li>6.Tomorrow </li>
+            <li>7.BTS Cypher Pt.2:Triptych </li>
+            <li>8.Spine Breaker </li>
+            <li>9.Jump </li>
+            <li>10.Outro:Propose </li>
+
+        </ul>
+         <div class="audio-player-box">
+            <p>🎵 Fragmento Clave: <span>Boy In Luv</span></p>
+            <audio controls src="bil.mp3"></audio>
+        </div>
+    </div>
+<!-- Contenido Oculto de 0!RUL8,2? -->
+    <div id="info-0!" class="album-content" style="display: none;">
+        <div class="details-header">
+            <h2>O!RUL8,2?</h2>
+        </div>
+        <p class="details-description"> Una continuación directa de su mensaje de debut. El álbum profundiza en la pérdida de identidad de los jóvenes bajo la presión académica, lanzando una pregunta abierta y directa al oyente sobre si está viviendo su propia vida o simplemente cumpliendo las metas de los demás.</p>
+        <h3>Tracklist</h3>
+        <ul class="playlist-tracks">
+            <li>1.Intro:0!RUL8,2? </li>
+            <li>2.N.O </li>
+            <li>3.We On </li>
+            <li>4.Skit:R U Happy Now? </li>
+            <li>5.If I Ruled the World </li>
+            <li>6.Coffee </li>
+            <li>7.BTS Cypher Pt.1 </li>
+            <li>8.Attack on Bangtan </li>
+            <li>9.Paldogangsan </li>
+            <li>10.Outro:Luv in Skool </li>
+
+        </ul>
+               <div class="audio-player-box">
+            <p>🎵 Fragmento Clave: <span>N.O</span></p>
+            <audio controls src="no.mp3"></audio>
+        </div>
+    </div>
+<!-- Contenido Oculto de 2 Cool 4 Skool -->
+    <div id="info-skool" class="album-content" style="display: none;">
+        <div class="details-header">
+            <h2>2 Cool 4 Skool</h2>
+        </div>
+        <p class="details-description">El contundente álbum debut que marcó el inicio de su identidad. Con un sonido puramente hip-hop de la vieja escuela, el grupo se presenta como la voz de una generación joven desencantada, cuestionando las expectativas de la sociedad y animando a los adolescentes a perseguir sus propios sueños en lugar de los impuestos por el sistema educativo.</p>
+        <h3>Tracklist</h3>
+        <ul class="playlist-tracks">
+            <li>1. Intro:2 Cool 4 Skool</li>
+            <li>2. We are Bulleproof Pt.2</li>
+            <li>3. Skit: Circle Room Talk</li>
+            <li>4. No More Dream</li>
+            <li>5. Interlude</li>
+            <li>6. Like</li>
+            <li>7. Outro: Circle Room Cypher</li>
+
+        </ul>
+        <div class="audio-player-box">
+            <p>🎵 Fragmento Clave: <span>No More Dream</span></p>
+            <audio controls src="nmd.mp3.MPEG"></audio>
+        </div>
+    </div>
+
+</section>
+<script src="script.js"></script>
+</body>
+</html>

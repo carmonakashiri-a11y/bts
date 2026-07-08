@@ -1,0 +1,266 @@
+/* ==========================================================================
+   1. VARIABLES Y CONFIGURACIÓN GENERAL (Fondo con Imagen)
+   ========================================================================== */
+:root {
+    --bg-color: transparent;   /* Ahora es transparente para dejar ver el fondo */
+    --text-main: #f5f5f7;      
+    --text-muted: #e0e0e5;     /* Lo aclaramos un poco más para que sea legible sobre la imagen */
+    --accent-purple: #bca0e6;  
+    --accent-gold: #dfc299;    
+    --card-bg: rgba(30, 30, 36, 0.85); /* ¡Efecto cristalizado! Fondo oscuro pero semi-transparente */
+    --border-color: rgba(255, 255, 255, 0.1); 
+    --transition: all 0.3s ease;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text-main);
+    line-height: 1.6;
+    padding: 40px 20px;
+    
+    /* CONFIGURACIÓN DE LA IMAGEN DE FONDO */
+    background-image: url('bts.jpeg'); /* <-- Pon aquí el nombre exacto de tu imagen */
+    background-size: cover;          /* Hace que la imagen cubra toda la pantalla sin deformarse */
+    background-position: center;     /* Centra la imagen */
+    background-repeat: no-repeat;    /* Evita que la imagen se repita en mosaico */
+    background-attachment: fixed;    /* Efecto genial: el fondo se queda fijo mientras haces scroll */
+}
+
+/* ==========================================================================
+   2. HEADER (Encabezado Estilizado)
+   ========================================================================== */
+header {
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 300; /* Letra delgada y elegante */
+    letter-spacing: 4px;
+    color: var(--text-main);
+    text-transform: uppercase;
+}
+
+header h1::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 1px;
+    background-color: var(--accent-gold);
+    margin: 15px auto 0 auto;
+}
+
+header .subtitle {
+    font-size: 1rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 10px;
+    letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   3. ESTRUCTURA PRINCIPAL (Layout con Display Table/Block para estabilidad)
+   ========================================================================== */
+.main-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: block; /* Diseño limpio y fluido */
+}
+
+/* ==========================================================================
+   4. GRID DE ÁLBUMES (Sección Izquierda / Superior)
+   ========================================================================== */
+.album-grid {
+    display: block;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.album-card {
+    display: inline-block;
+    width: 180px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    margin: 15px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    transition: var(--transition);
+}
+
+/* Efecto Hover: Inspirado en la elegancia de Arirang */
+.album-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-gold);
+    box-shadow: 0 10px 20px rgba(74, 59, 99, 0.1); /* Sombra morada muy sutil */
+}
+
+.album-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    margin-bottom: 12px;
+    border-radius: 2px;
+}
+
+.album-card h3 {
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: var(--text-main);
+}
+
+/* ==========================================================================
+   5. VISOR DINÁMICO DE DETALLES (Sección donde aparece la Playlist)
+   ========================================================================== */
+.album-details-container {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 35px;
+    margin-top: 20px;
+    border-top: 3px solid var(--accent-purple); /* Detalle de color superior */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    min-height: 200px;
+}
+
+/* Mensaje inicial cuando no hay álbum seleccionado */
+.placeholder-message {
+    text-align: center;
+    color: var(--text-muted);
+    font-style: italic;
+    padding: 40px 0;
+}
+
+/* Estilos internos para cuando JS inyecte el contenido */
+.details-active {
+    display: block;
+}
+
+.details-header {
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+}
+
+.details-header h2 {
+    font-size: 1.8rem;
+    color: var(--accent-purple);
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+.details-description {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 25px;
+    text-align: justify;
+}
+
+/* Lista de canciones (Playlist) */
+.playlist-tracks {
+    list-style: none;
+    margin-bottom: 25px;
+}
+
+.playlist-tracks li {
+    padding: 12px 15px;
+    border-bottom: 1px dashed var(--border-color);
+    display: block;
+    position: relative;
+}
+
+.playlist-tracks li:last-child {
+    border-bottom: none;
+}
+
+/* Reproductor de Audio estilizado */
+.audio-player-box {
+    background-color: var(--bg-color);
+    padding: 15px;
+    border-left: 3px solid var(--accent-gold);
+    margin-top: 20px;
+}
+
+.audio-player-box p {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: var(--accent-purple);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+audio {
+    width: 100%;
+    outline: none;
+}
+/* ==========================================================================
+   6. RESPONSIVIDAD (Media Queries para Celulares y Tablets)
+   ========================================================================== */
+
+/* --- Computadoras y Pantallas Medianas/Grandes (Desde 768px en adelante) --- */
+@media screen and (min-width: 768px) {
+    .main-container {
+        display: table; /* Usamos comportamiento de tabla para hacer dos columnas estables */
+        width: 100%;
+    }
+
+    /* Columna Izquierda: El catálogo de álbumes */
+    .album-grid {
+        display: table-cell;
+        width: 45%;
+        vertical-align: top;
+        text-align: left;
+        padding-right: 20px;
+        margin-bottom: 0;
+    }
+
+    /* Columna Derecha: El visor de detalles con la playlist */
+    .album-details-container {
+        display: table-cell;
+        width: 55%;
+        vertical-align: top;
+        margin-top: 0;
+    }
+    
+    .album-card {
+        width: calc(50% - 20px); /* Dos álbumes por fila en la columna de la izquierda */
+        margin: 10px;
+    }
+}
+
+/* --- Tablets y Pantallas Intermedias (Ajuste de tarjetas) --- */
+@media screen and (min-width: 1024px) {
+    .album-card {
+        width: calc(33.33% - 20px); /* Tres álbumes por fila si la pantalla es muy grande */
+    }
+}
+
+/* --- Ajustes finos para Celulares (Pantallas muy pequeñas) --- */
+@media screen and (max-width: 480px) {
+    body {
+        padding: 20px 10px; /* Menos espacio en los bordes para aprovechar la pantalla */
+    }
+
+    header h1 {
+        font-size: 1.8rem; /* Título un poco más pequeño para que no se corte */
+    }
+
+    .album-card {
+        width: calc(100% - 20px); /* En celulares muy chicos, el álbum ocupa todo el ancho */
+        margin: 10px auto;
+    }
+
+    .album-details-container {
+        padding: 20px; /* Un poco menos de padding para que quepa bien la playlist */
+    }
+}

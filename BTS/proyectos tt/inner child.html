@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Clone</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #131314; 
+            color: #e3e3e3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Contenedor formato celular vertical */
+        .chat-container {
+            width: 100%;
+            max-width: 450px;
+            height: 92vh;
+            background-color: #131314;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid #2d2f31;
+            border-radius: 24px;
+        }
+
+        /* Zona de mensajes */
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            padding-top: 30px;
+            
+            /* Agrega estas líneas para ocultar la barra blanca: */
+            scrollbar-width: none; /* Para Firefox */
+            -ms-overflow-style: none; /* Para Internet Explorer/Edge */
+        }
+
+        /* Y agrega esta nueva regla justo debajo para Chrome, Safari y Edge moderno */
+        .chat-messages::-webkit-scrollbar {
+            display: none;
+        }
+        /* Contenedor base de fila */
+        .message-row {
+            display: flex;
+            width: 100%;
+            align-items: flex-start;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        /* Fila de Usuario (Derecha) */
+        .row-user {
+            justify-content: flex-end;
+        }
+
+        /* Fila de IA (Izquierda) */
+        .row-ai {
+            justify-content: flex-start;
+        }
+
+        /* Burbuja del Usuario */
+        .bubble-user {
+            background-color: #2b2a33; 
+            color: #e3e3e3;
+            padding: 12px 20px;
+            border-radius: 20px;
+            max-width: 85%;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            min-height: 43px;
+        }
+
+        /* Texto de la IA */
+        .text-ai {
+            color: #e3e3e3;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            max-width: 90%;
+        }
+
+        /* Contenedor del video dentro del chat */
+        .video-container {
+            margin-top: 15px;
+            width: 48%;
+            max-width: 320px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #2d2f31;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .video-container video {
+            width: 100%;
+            display: block;
+        }
+
+        /* Animación de los 3 puntitos cargando */
+        .dots-typing {
+            display: flex;
+            gap: 5px;
+            padding: 8px 0;
+        }
+
+        .dots-typing span {
+            width: 8px;
+            height: 8px;
+            background-color: #80868b;
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+
+        .dots-typing span:nth-child(1) { animation-delay: -0.32s; }
+        .dots-typing span:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1.0); }
+        }
+
+        /* Barra inferior de interacción */
+        .chat-input-area {
+            padding: 20px;
+            background-color: #131314;
+            display: flex;
+            justify-content: center;
+        }
+
+        .action-btn {
+            background: linear-gradient(90deg, #1e1e1f, #2a2b2d);
+            color: #a8c7fa; 
+            border: 1px solid #444746;
+            padding: 14px 28px;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            text-align: center;
+        }
+
+        .action-btn:hover {
+            background: #202124;
+            border-color: #a8c7fa;
+        }
+
+        .action-btn:disabled {
+            color: #80868b;
+            border-color: #2d2f31;
+            cursor: not-allowed;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="chat-container">
+        <div class="chat-messages" id="chat-box">
+            <!-- Los diálogos se generarán aquí -->
+        </div>
+
+        <div class="chat-input-area">
+            <button class="action-btn" id="action-button" onclick="nextStep()">Preguntar</button>
+        </div>
+    </div>
+
+    <script>
+        let step = 0;
+        const chatBox = document.getElementById('chat-box');
+        const actionButton = document.getElementById('action-button');
+
+        // Solución definitiva para el efecto de tecleo respetando espacios
+        function typeUserMessage(text, callback) {
+            const row = document.createElement('div');
+            row.classList.add('message-row', 'row-user');
+            
+            const bubble = document.createElement('div');
+            bubble.classList.add('bubble-user');
+            row.appendChild(bubble);
+            chatBox.appendChild(row);
+            
+            let index = 0;
+            const speed = 50; // Velocidad de escritura
+
+            function type() {
+                if (index <= text.length) {
+                    // Revela subcadenas del texto completo garantizando los espacios nativos
+                    bubble.innerHTML = text.substring(0, index);
+                    index++;
+                    chatBox.scrollTop = chatBox.scrollHeight;
+                    setTimeout(type, speed);
+                } else {
+                    if (callback) callback();
+                }
+            }
+            type();
+        }
+
+        // Función para agregar los 3 puntitos parpadeantes de la IA
+        function showAiTyping() {
+            const row = document.createElement('div');
+            row.classList.add('message-row', 'row-ai');
+            row.id = 'ai-loading-row';
+            
+            row.innerHTML = `
+                <div class="text-ai">
+                    <div class="dots-typing">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            `;
+            chatBox.appendChild(row);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        // Elimina los puntitos y pone la respuesta definitiva de la IA
+        function removeAiTypingAndRespond(text, hasVideo = false) {
+            const loadingRow = document.getElementById('ai-loading-row');
+            if (loadingRow) {
+                loadingRow.remove();
+            }
+
+            const row = document.createElement('div');
+            row.classList.add('message-row', 'row-ai');
+            
+            let aiContent = `
+                <div class="text-ai">
+                    <div>${text}</div>
+            `;
+
+            if (hasVideo) {
+                aiContent += `
+                    <div class="video-container">
+                        <video id="inner-child-video" autoplay>
+                            <source src="inner child.mp4" type="video/mp4">
+                            Tu navegador no soporta video.
+                        </video>
+                    </div>
+                `;
+            }
+
+            aiContent += `</div>`;
+            row.innerHTML = aiContent;
+            
+            chatBox.appendChild(row);
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            if (hasVideo) {
+                const video = document.getElementById('inner-child-video');
+                video.play().catch(err => console.log("Auto-play bloqueado"));
+            }
+        }
+
+        // Flujo de la conversación interactiva
+        function nextStep() {
+            if (step === 0) {
+                actionButton.disabled = true;
+                actionButton.innerText = "Escribiendo...";
+
+                typeUserMessage("¿Con qué canción de BTS me identifico?", () => {
+                    actionButton.innerText = "Pensando...";
+                    showAiTyping();
+                    
+                    setTimeout(() => {
+                        removeAiTypingAndRespond("Te identificas con <b>Inner Child💜✨</b>, interpretada por V.");
+                        actionButton.innerText = "Preguntar: ¿Y por qué?";
+                        actionButton.disabled = false;
+                        step = 1;
+                    }, 1800);
+                });
+
+            } else if (step === 1) {
+                actionButton.disabled = true;
+                actionButton.innerText = "Escribiendo...";
+
+                typeUserMessage("¿Y por qué?", () => {
+                    actionButton.innerText = "Pensando...";
+                    showAiTyping();
+
+                    setTimeout(() => {
+                        removeAiTypingAndRespond("", true);
+                        actionButton.innerText = "Conversación finalizada";
+                    }, 2000);
+                });
+            }
+        }
+    </script>
+</body>
+</html>
